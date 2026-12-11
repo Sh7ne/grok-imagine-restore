@@ -1,23 +1,40 @@
-# Grok Imagine Restore
+<h1 align="center">Grok Imagine Restore</h1>
 
-A Tampermonkey userscript for `grok.com` that restores three parts of the standalone Imagine interface when Grok’s home layout hides them:
+<p align="center">Bring back the standalone Imagine workspace on <strong>grok.com</strong>.</p>
 
-- The **Imagine** button in the sidebar.
-- Direct access to [grok.com/imagine](https://grok.com/imagine).
-- The **Describe your edit** composer on eligible image detail pages.
+<p align="center">
+  <a href="https://raw.githubusercontent.com/Sh7ne/grok-imagine-restore/main/grok-imagine-restore.user.js"><strong>Install userscript</strong></a>
+  &nbsp;·&nbsp; <a href="#setup">Setup</a>
+  &nbsp;·&nbsp; <a href="#简体中文">简体中文</a>
+</p>
 
-## Install
+## What it restores
 
-1. Install [Tampermonkey](https://www.tampermonkey.net/). In Chrome, enable **Allow User Scripts** in Tampermonkey’s extension details. [Tampermonkey setup instructions](https://www.tampermonkey.net/faq.php?locale=en&q=Q209)
-2. Open the [userscript](https://raw.githubusercontent.com/Sh7ne/grok-imagine-restore/main/grok-imagine-restore.user.js) and click **Install**. If you previously installed a local copy, disable it in the Tampermonkey dashboard first.
-3. Reload Grok and check the sidebar, the direct Imagine URL, and an image’s edit composer. Clicking the edit input expands the toolbar.
+| Where | What you get |
+| --- | --- |
+| Sidebar | **Imagine** in Grok’s main navigation. |
+| Standalone page | [Open `/imagine`](https://grok.com/imagine) directly. |
+| Image details | **Describe your edit** on eligible images. Click the field to expand the toolbar. |
 
-## How it works
+## Setup
 
-The script changes how three page components read Grok’s `web_home_layout_v2` visibility result. The change lives in the page and runs at document start. The script makes no network requests and leaves Grok’s sign-in, plan, media eligibility, and generation checks in effect.
+1. Install [Tampermonkey](https://www.tampermonkey.net/) and turn on [**Allow User Scripts**](https://www.tampermonkey.net/faq.php?locale=en&q=Q209) in its Chrome extension details.
+2. Choose **Install userscript** above and confirm in Tampermonkey.
+3. Reload Grok and open [Imagine](https://grok.com/imagine).
 
-Tested in Chrome with Tampermonkey. Version 1.2.0 recognizes the relevant frontend modules from the December 8 and 12, 2026 builds. A future Grok deployment can change these modules. To return to the stock interface, disable the userscript and reload Grok.
+If you’ve installed a local copy before, disable it in Tampermonkey before enabling this one.
+
+<details>
+<summary>How it works and compatibility</summary>
+
+At page load, the script adjusts three interface components that read Grok’s `web_home_layout_v2` visibility result. Grok handles sign-in, plan, media eligibility, and generation checks. The userscript runs locally without making network requests.
+
+Verified in Chrome with Tampermonkey against Grok builds observed on December 8 and 12, 2026. Grok updates can change these components. To return to Grok’s current layout, disable the script and reload the page.
+
+</details>
 
 ## 简体中文
 
-这个脚本可恢复 Grok 网页版的 **Imagine 侧栏入口**、**独立 `/imagine` 页面**和符合条件的图片详情页里的**独立编辑框**。在 Chrome 为 Tampermonkey 开启 **Allow User Scripts**，安装上面的脚本，然后刷新 Grok。点击编辑输入框会展开工具栏。
+恢复 Grok 网页版的 **Imagine 侧栏入口**、**独立 `/imagine` 页面**和符合条件的图片详情页里的**独立编辑框**。
+
+在 Chrome 为 Tampermonkey [开启 **Allow User Scripts**](https://www.tampermonkey.net/faq.php?locale=en&q=Q209)，点击顶部 **Install userscript**，安装后刷新 Grok。点击编辑输入框即可展开工具栏。
