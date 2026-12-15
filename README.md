@@ -39,13 +39,17 @@ Teach me how to install or update Grok Imagine Restore in my Chrome profile. Gui
 
 At page load, the script adjusts three interface components that read Grok’s `web_home_layout_v2` visibility result. Grok handles sign-in, plan, media eligibility, and generation checks. The userscript runs locally without making network requests.
 
-Verified in Chrome with Tampermonkey against Grok builds observed on December 8 and 12, 2026. Grok updates can change these components. To return to Grok’s current layout, disable the script and reload the page.
+**Last tested on December 16, 2026** in Chrome with Tampermonkey. In v1.2.1, both the sidebar link and `/imagine` open the standalone page. Clicking **Describe your edit** expands the image editor again.
+
+Grok updates can change these components. To return to Grok’s current layout, disable the script and reload the page.
 
 </details>
 
 ## 简体中文
 
 恢复 Grok 网页版的 **Imagine 侧栏入口**、**独立 `/imagine` 页面**和符合条件的图片详情页里的**独立编辑框**。
+
+**2026 年 12 月 16 日实测**，v1.2.1 已修复图片详情页只显示 **Edit in chat** 的问题。侧栏入口、直开 `/imagine` 和独立编辑工具栏均已在 Chrome 和 Tampermonkey 中验证。
 
 在 Chrome 为 Tampermonkey [开启 **Allow User Scripts**](https://www.tampermonkey.net/faq.php?locale=en&q=Q209)，点击顶部 **Install userscript**，安装后刷新 Grok。点击编辑输入框即可展开工具栏。
 

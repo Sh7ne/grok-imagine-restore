@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Grok Imagine Restore
 // @namespace    https://github.com/Sh7ne/grok-imagine-restore
-// @version      1.2.0
+// @version      1.2.1
 // @description  Restore the standalone Imagine sidebar entry, page, and image editor on grok.com.
 // @match        https://grok.com/*
 // @run-at       document-start
@@ -30,7 +30,8 @@
     }],
     [7283633, {
       exportName: 'C',
-      markers: ['post.edit-in-chat.button', 'ImagineQueryBarV2', 'viewerCannotEdit', 'imageToolEditActive'],
+      // Match the editor's controls, since Grok can change translation keys independently.
+      markers: ['ImagineQueryBarV2', 'viewerCannotEdit', 'imageToolEditActive'],
     }],
   ]);
   const visibleStates = new WeakMap();
